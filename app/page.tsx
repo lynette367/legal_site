@@ -11,6 +11,8 @@ import { EmailCaptureSection } from "@/components/marketing/EmailCaptureModal";
 import { Suspense } from "react";
 
 export const metadata = {
+  // Root-segment page: the layout title template does not apply here, so keep
+  // the brand suffix inline (other pages must NOT include it).
   title: "Free Freelancer Contract & Late Payment Tools | Indie Legal",
   description:
     "Free contract generator and templates, late fee calculator and demand letters for freelancers. All 50 states, California SB 988, no account needed.",

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PricingContent } from "../../components/pricing/PricingContent";
 
 export const metadata: Metadata = {
-  title: "Pricing & Plans | California SB 988 Contract Tools | IndieLegal",
+  title: "Pricing & Plans | California SB 988 Contract Tools",
   description: "Simple pay-per-contract pricing for California SB 988 compliant agreements, statutory late payment calculators, and formal demand letters.",
   alternates: {
     canonical: "https://indielegalterms.com/pricing",

@@ -1,20 +1,75 @@
 // app/guides/page.tsx
 import Link from "next/link";
+import type { Metadata } from "next";
 import { professions } from "@/data/professions";
 
-export const metadata = {
-  title: "California SB 988 Legal Guides & Verified Contract Templates (2026)",
-  description: "Access industry-specific contract templates and small claims enforcement guides compliant with California's Freelance Worker Protection Act (SB 988).",
+export const metadata: Metadata = {
+  title: "California SB 988 Legal Guides & Contract Rules by Profession",
+  description: "Industry-specific California SB 988 compliance guides for freelancers: $250 written-contract threshold, 30-day payment deadlines, and 2x late-payment damages for photographers, web developers, designers, and copywriters.",
+  keywords: [
+    "california sb 988 guide",
+    "freelance worker protection act",
+    "freelancer contract rules california",
+    "sb 988 by profession",
+    "freelancer late payment rights",
+    "california freelance law guides",
+  ],
   alternates: {
     canonical: 'https://indielegalterms.com/guides',
+  },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "California SB 988 Legal Guides & Contract Rules by Profession | Indie Legal",
+    description: "Industry-specific California SB 988 compliance guides for freelancers: written-contract rules, 30-day payment deadlines, and 2x late-payment damages.",
+    url: 'https://indielegalterms.com/guides',
+    siteName: 'Indie Legal',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "California SB 988 Legal Guides & Contract Rules by Profession | Indie Legal",
+    description: "Industry-specific California SB 988 compliance guides for freelancers: written-contract rules, 30-day payment deadlines, and 2x late-payment damages.",
+    images: ['/og-image.png'],
   },
 };
 
 export default function GuidesPage() {
   const currentUpdatedDate = "May 30, 2026";
 
+  const guideItems = [
+    { name: "California Small Claims Court: The SB 988 Sue & Enforcement Guide", url: "/guides/ca-contractor-small-claims" },
+    ...professions.map((p) => ({ name: `California SB 988 Compliance Guide for ${p.name}`, url: `/guides/${p.slug}` })),
+  ];
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://indielegalterms.com" },
+        { "@type": "ListItem", position: 2, name: "Guides", item: "https://indielegalterms.com/guides" },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "California SB 988 Legal Guides by Profession",
+      itemListElement: guideItems.map((g, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: g.name,
+        url: `https://indielegalterms.com${g.url}`,
+      })),
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
       <section className="border-b border-gray-100 bg-bg-main">

@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const url = `https://indielegalterms.com/compliance/${params.slug}`;
 
   return {
-    title: `${title} | IndieLegal`,
+    title,
     description: desc,
     alternates: { canonical: url },
     openGraph: { title, description: desc, url, type: 'website' },

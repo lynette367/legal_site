@@ -5,7 +5,7 @@ import CaliforniaContractGeneratorClient from '../california-independent-contrac
 import { professions } from '@/data/professions';
 
 export const metadata: Metadata = {
-  title: 'Freelance Copywriter Contract Template | California SB 988 Compliant | IndieLegal',
+  title: 'Freelance Copywriter Contract Template | California SB 988 Compliant',
   description:
     'Free California SB 988 compliant contract template for freelance copywriters. Protect your writing, retain usage rights until paid, and secure mandatory double-damage late payment rights.',
   keywords: [

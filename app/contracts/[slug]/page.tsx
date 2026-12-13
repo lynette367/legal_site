@@ -23,8 +23,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const page = seoPageBySlug.get(params.slug);
   if (!page) return { title: "Not Found" };
+  // Layout appends "| Indie Legal" via the title template; strip the legacy
+  // hardcoded brand suffix from data-driven titles to avoid duplication.
+  const pageTitle = page.metaTitle.replace(/\s*\|\s*Indie\s*Legal$/i, "");
   return {
-    title: page.metaTitle,
+    title: pageTitle,
     description: page.metaDesc,
     alternates: {
       canonical: `https://indielegalterms.com/contracts/${page.slug}`,

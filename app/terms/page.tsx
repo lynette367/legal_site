@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | IndieLegal",
+  title: "Terms of Service",
   description:
     "Terms governing your use of IndieLegal's contract generation, document review, and legal information tools.",
   alternates: {

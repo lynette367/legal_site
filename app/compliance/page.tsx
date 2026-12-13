@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { complianceSlugPages } from '@/data/stateComplianceData';
 
 export const metadata: Metadata = {
-  title: 'Independent Contractor Laws by State | IndieLegal',
+  title: 'Independent Contractor Laws by State',
   description:
     'Free 1099 vs W-2 worker classification compliance tools by state and industry. Check non-compete rules, misclassification risk, and audit exposure.',
   alternates: { canonical: 'https://indielegalterms.com/compliance' },

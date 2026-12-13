@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Verification Email Sent | Indie Legal Assistant",
+  title: "Verification Email Sent",
   description: "Check your inbox to complete sign-in.",
 };
 

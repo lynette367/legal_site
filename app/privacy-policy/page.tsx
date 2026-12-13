@@ -16,7 +16,7 @@ import Link from "next/link";
 // ─────────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | IndieLegal",
+  title: "Privacy Policy",
   description:
     "Learn how IndieLegal collects, uses, and protects your personal information, including data shared with our AI-assisted contract and document generation tools.",
 };

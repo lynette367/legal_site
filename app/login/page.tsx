@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LoginPageContent } from "../../components/common/LoginPageContent";
 
 export const metadata: Metadata = {
-  title: "Log In | Indie Legal Assistant",
+  title: "Log In",
   description: "Sign in to use Indie Legal Assistant. All calls are billed with no free quota.",
   robots: {
     index: false,

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { allSeoPages, type SeoPage } from "@/data/seoPages";
 
 export const metadata: Metadata = {
-  title: "California Freelance Contract Hub | SB 988 Legal Tools | IndieLegal",
+  title: "California Freelance Contract Hub | SB 988 Legal Tools",
   description:
     "Find the right California SB 988 legal guide for your situation — contract templates, late payment rights, demand letters, and employer compliance tools. 100+ guides.",
   alternates: { canonical: "https://indielegalterms.com/contracts" },
