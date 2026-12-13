@@ -294,6 +294,33 @@ export default function FreelanceContractHub() {
         );
       })}
 
+      {/* ══ GENERAL TEMPLATES (all states) ═════════════════════════════════════ */}
+      <section className="max-w-5xl mx-auto px-6 py-14 border-b border-gray-100">
+        <div className="flex gap-3 items-start mb-8 border-l-4 border-indigo-500 pl-4">
+          <span className="text-2xl mt-0.5">🌎</span>
+          <div>
+            <h2 className="text-xl font-black text-text-primary">General Contract Templates (All States)</h2>
+            <p className="text-sm text-gray-500 mt-1 leading-relaxed">State-agnostic templates built around real services and deliverables — pick your profession and customize in the generator.</p>
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {[
+            { href: "/contracts/photographer-contract-template", title: "Photographer Contract Template", sub: "Shoots, deliverables, image use, and project terms." },
+            { href: "/contracts/web-developer-contract-template", title: "Web Developer Contract Template", sub: "Scope, milestones, testing, and handoff terms." },
+          ].map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              className="group bg-white border border-indigo-100 rounded-xl p-5 hover:border-primary-lavender hover:shadow-soft hover:-translate-y-0.5 transition-all flex flex-col gap-2"
+            >
+              <h3 className="text-sm font-bold text-text-primary group-hover:text-primary-lavender transition-colors leading-snug">{t.title}</h3>
+              <p className="text-xs text-gray-500 leading-relaxed flex-1">{t.sub}</p>
+              <span className="text-xs font-bold text-primary-lavender mt-auto">Open template →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* ══ BOTTOM CTA ═════════════════════════════════════════════════════════ */}
       <section className="bg-text-primary">
         <div className="max-w-5xl mx-auto px-6 py-16 text-center">

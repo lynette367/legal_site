@@ -12,6 +12,13 @@ interface Props {
   params: { slug: string };
 }
 
+// Guides own the California SB 988 compliance intent; these general (state-agnostic)
+// template pages own the "contract template" head term. Cross-link, never duplicate.
+const templateLinks: Record<string, { href: string; label: string }> = {
+  photographers: { href: "/contracts/photographer-contract-template", label: "Photographer Contract Template" },
+  "web-developers": { href: "/contracts/web-developer-contract-template", label: "Web Developer Contract Template" },
+};
+
 // 1. 动态生成符合谷歌强审核要求的元数据 (SEO Title, Description, Canonical)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const currentProfession = professions.find((p) => p.slug === params.slug);
@@ -88,11 +95,13 @@ export default function GuidePage({ params }: Props) {
 
       <div className="max-w-4xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
         <main className="flex-1">
-          {/* H1 标题 */}
+          {/* H1: 有通用模板页的职业去掉 "Contract Template"，避免关键词自相残杀 */}
           <h1 className="text-3xl font-bold mb-4">
-            California SB 988 Compliance Guide & Contract Template for {currentProfession.name}
+            {templateLinks[currentProfession.slug]
+              ? `California SB 988 Compliance Guide for ${currentProfession.name}`
+              : `California SB 988 Compliance Guide & Contract Template for ${currentProfession.name}`}
           </h1>
-          
+
           {/* 🌟 1. 迎合谷歌 YMYL 审核的深度行业痛点段落 */}
           <h2 className="text-xl font-semibold mt-6 mb-3">Why {currentProfession.name} Need SB 988 Protection</h2>
           <p className="text-gray-700 leading-relaxed text-sm">
@@ -137,6 +146,20 @@ export default function GuidePage({ params }: Props) {
                 >
                   Graphic Designer Late Payment Contract Template (California SB 988)
                 </Link>.
+              </div>
+            )}
+
+            {templateLinks[currentProfession.slug] && (
+              <div className="mt-4 p-4 rounded-lg bg-violet-50/60 border border-violet-100 text-sm text-violet-900">
+                <span className="font-semibold">Working outside California or need a general starting point?</span>{" "}
+                Build your project outline with our{" "}
+                <Link
+                  href={templateLinks[currentProfession.slug].href}
+                  className="font-bold underline text-violet-700 hover:text-violet-900"
+                >
+                  {templateLinks[currentProfession.slug].label}
+                </Link>{" "}
+                — pick your services and deliverables, then customize in the generator.
               </div>
             )}
           </section>
