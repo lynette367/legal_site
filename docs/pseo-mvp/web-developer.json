@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "indielegalterms.pseo-page-data.v1",
+  "packageId": "occupation.web-developer.us-en.v1",
+  "recordStatus": "review_candidate",
+  "lastReviewedAt": "2026-12-07",
+  "locale": "en-US",
+  "jurisdiction": null,
+  "publication": {
+    "eligible": false,
+    "reason": "Sample content only; legal content is intentionally absent and search demand terms are not yet verified.",
+    "canonicalPathProposal": "/contracts/web-developer-contract-template",
+    "existingUrlChanged": false
+  },
+  "occupation": {
+    "id": "web-developer",
+    "slug": "web-developer",
+    "name": "Web Developer",
+    "onetSocCode": "15-1254.00",
+    "taxonomy": "O*NET-SOC",
+    "description": {
+      "text": "Web developers design, build, or maintain websites and web applications, write supporting code, evaluate code compatibility, and may work with databases and integrations.",
+      "claimType": "source_fact_summary",
+      "evidenceIds": ["B-ONET-WD-TASKS"],
+      "displayAttribution": "Occupational facts summarized from O*NET OnLine, Web Developers (15-1254.00)."
+    }
+  },
+  "sources": {
+    "B-ONET-WD-TASKS": {
+      "sourceType": "occupation_primary",
+      "publisher": "National Center for O*NET Development / U.S. Department of Labor ETA",
+      "title": "O*NET OnLine: Web Developers",
+      "url": "https://www.onetonline.org/link/details/15-1254.00",
+      "version": "O*NET OnLine page labeled Updated 2026; database 31.0 research baseline",
+      "locator": "Occupation-Specific Information > Tasks",
+      "facts": [
+        "Write supporting code for Web applications or Web sites.",
+        "Design, build, or maintain Web sites using authoring or scripting languages, content creation tools, management tools, and digital media.",
+        "Back up files from Web sites to local directories for recovery.",
+        "Select programming languages, design tools, or applications.",
+        "Evaluate code for structure, standards, and compatibility with browsers, devices, or operating systems.",
+        "Develop databases that support Web applications and Web sites.",
+        "Perform Web site tests according to schedules or after revisions.",
+        "Perform or direct Web site updates."
+      ],
+      "license": "O*NET Database CC BY 4.0 except identified third-party exceptions; attribute O*NET and USDOL/ETA, link license, identify edits. Verify page-level exceptions before republishing.",
+      "evidenceStatus": "review_candidate"
+    },
+    "B-ONET-WD-ACT": {
+      "sourceType": "occupation_primary",
+      "publisher": "National Center for O*NET Development / U.S. Department of Labor ETA",
+      "title": "O*NET Web Developers Detailed Work Activities",
+      "url": "https://www.onetonline.org/search/dwa/choose/15-1254.00",
+      "version": "O*NET OnLine 2026 research baseline",
+      "locator": "Detailed Work Activities",
+      "facts": [
+        "Analyze project data to determine specifications or requirements.",
+        "Test software performance.",
+        "Create electronic data backups and databases.",
+        "Monitor security of digital information.",
+        "Provide customer support and document development procedures.",
+        "Develop website maintenance procedures and implement security measures."
+      ],
+      "license": "O*NET attribution and third-party exception review required.",
+      "evidenceStatus": "review_candidate"
+    },
+    "B-NIST-SSDF": {
+      "sourceType": "government_technical_guidance",
+      "publisher": "National Institute of Standards and Technology",
+      "title": "SP 800-218 Secure Software Development Framework v1.1",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "version": "1.1 (2022)",
+      "locator": "Abstract and framework recommendations",
+      "facts": ["NIST recommends integrating secure development practices into SDLCs to reduce software vulnerabilities and mitigate impacts of undetected or unaddressed vulnerabilities."],
+      "license": "Government publication; cite title/version and link. Guidance is not a contract mandate.",
+      "evidenceStatus": "review_candidate"
+    }
+  },
+  "services": [
+    {
+      "id": "wd-new-build",
+      "slug": "website-application-build",
+      "name": "Website or web application build",
+      "summary": "Plan and implement a new website or web application, with the included functionality and completion criteria agreed for the project.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-WD-TASKS", "B-ONET-WD-ACT"],
+      "deliverables": [
+        {"id":"wd-implemented-site","name":"Implemented website or web application","description":"The agreed pages, user flows, and functionality in the agreed environment.","claimType":"source_fact_summary","evidenceIds":["B-ONET-WD-TASKS"],"contractInputs":["serviceTitle","serviceDetails"]},
+        {"id":"wd-supporting-code","name":"Supporting code","description":"Code written to implement the agreed website or application functions.","claimType":"source_fact_summary","evidenceIds":["B-ONET-WD-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"wd-database-integration","name":"Database or integration configuration","description":"Only databases or integrations specifically named in the project scope.","claimType":"source_fact_with_scope_limitation","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"contractInputs":["serviceDetails"]},
+        {"id":"wd-test-checklist","name":"Agreed test and acceptance checklist","description":"Suggested checklist documenting the test conditions and acceptance steps selected by the parties.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"wd-risk-scope-drift","name":"Unbounded scope or changing requirements","description":"New functionality may be treated as part of the original price when the included features and change process are not stated.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"evidenceRationale":"O*NET describes requirements analysis, building, testing, and updates; the scope-drift scenario is an editorial inference, not an O*NET finding or prevalence claim."},
+        {"id":"wd-risk-third-party-dependencies","name":"Hosting, API, and vendor dependency ambiguity","description":"The parties may disagree about who supplies accounts, pays third-party fees, or handles vendor outages.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS"],"evidenceRationale":"O*NET includes databases and integrations; allocation of vendor dependencies is a suggested discussion topic."}
+      ],
+      "contractTopics": [
+        {"id":"wd-topic-scope-acceptance","name":"Scope, exclusions, and acceptance","prompt":"List included pages/features, supported browsers or devices, test steps, review window, and out-of-scope items.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"wd-topic-change-control","name":"Change requests","prompt":"Decide how additions or changed requirements are estimated, approved, and scheduled.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"wd-topic-third-party-services","name":"Third-party services and accounts","prompt":"Identify hosting, API, domain, analytics, and other vendor accounts, fees, and access responsibilities.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    },
+    {
+      "id": "wd-redesign-migration",
+      "slug": "website-redesign-migration",
+      "name": "Website redesign or migration",
+      "summary": "Revise or move an existing website, with legacy functions and migration boundaries listed before work begins.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-WD-TASKS", "B-ONET-WD-ACT"],
+      "deliverables": [
+        {"id":"wd-redesigned-site","name":"Redesigned or migrated site","description":"The agreed updated or moved site and specified functions.","claimType":"source_fact_summary","evidenceIds":["B-ONET-WD-TASKS"],"contractInputs":["serviceTitle","serviceDetails"]},
+        {"id":"wd-compatibility-check","name":"Compatibility test notes","description":"Results for the browser/device matrix and test environment selected by the parties.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"wd-migration-plan","name":"Migration and launch checklist","description":"Suggested checklist for assets, redirects, cutover, and rollback decisions where applicable.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"wd-risk-legacy-unknowns","name":"Unlisted legacy features or content","description":"The parties may assume different legacy pages, integrations, or data are included in the migration.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"evidenceRationale":"Inferred from maintenance, updates, and requirements work; not an observed industry statistic."},
+        {"id":"wd-risk-launch-dependency","name":"Launch and rollback responsibility gaps","description":"Access, launch timing, backup, and rollback actions may be unclear when a cutover is delayed or fails.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"evidenceRationale":"Backup/update tasks support the operational context; launch liability allocation is a suggested negotiation topic."}
+      ],
+      "contractTopics": [
+        {"id":"wd-topic-legacy-inventory","name":"Existing-site inventory and client inputs","prompt":"Record the legacy pages, content, credentials, and functions included; identify excluded or unavailable items.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"wd-topic-cutover","name":"Launch window, backup, and rollback","prompt":"Agree on who authorizes cutover, the planned window, available backups, and whether rollback assistance is included.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    },
+    {
+      "id": "wd-maintenance-support",
+      "slug": "website-maintenance-support",
+      "name": "Website maintenance and support",
+      "summary": "Perform agreed updates, backups, testing, security monitoring, or customer support during a defined service period.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-WD-TASKS", "B-ONET-WD-ACT", "B-NIST-SSDF"],
+      "deliverables": [
+        {"id":"wd-update-log","name":"Update log","description":"Record of updates performed within the service scope.","claimType":"source_fact_summary","evidenceIds":["B-ONET-WD-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"wd-backup-record","name":"Backup record","description":"Backup dates and scope, if backups are included in the engagement.","claimType":"source_fact_summary","evidenceIds":["B-ONET-WD-TASKS","B-ONET-WD-ACT"],"contractInputs":["serviceDetails"]},
+        {"id":"wd-support-summary","name":"Support or incident summary","description":"Optional record of support requests and work completed.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"wd-risk-unbounded-support","name":"Unbounded support expectations","description":"A one-time or limited maintenance engagement may be mistaken for continuous availability or unlimited fixes.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"evidenceRationale":"Inferred from listed support and maintenance activities; no prevalence claim."},
+        {"id":"wd-risk-security-boundary","name":"Unclear security and vulnerability response boundary","description":"The parties may not agree which monitoring, patching, incident response, or follow-up work is included.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT","B-NIST-SSDF"],"evidenceRationale":"NIST supports security as a software lifecycle topic, not a prescribed freelancer duty or legal standard of care."}
+      ],
+      "contractTopics": [
+        {"id":"wd-topic-maintenance-window","name":"Maintenance period and response expectations","prompt":"Specify covered hours, response target if any, included tasks, and work billed separately.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"wd-topic-backup-security","name":"Backups, security updates, and incident scope","prompt":"State whether backups, security updates, monitoring, restoration, or incident response are included and their limits.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT","B-NIST-SSDF"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    },
+    {
+      "id": "wd-performance-integration",
+      "slug": "website-performance-api-integration",
+      "name": "Performance optimization or API integration",
+      "summary": "Improve performance or integrate named external services under agreed environments and test conditions.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-WD-TASKS", "B-ONET-WD-ACT"],
+      "deliverables": [
+        {"id":"wd-performance-results","name":"Performance test results","description":"Before/after or completion results using the agreed environment and measurement method.","claimType":"source_fact_plus_editorial_suggestion","evidenceIds":["B-ONET-WD-ACT"],"contractInputs":["serviceDetails"]},
+        {"id":"wd-integration-code","name":"Integration code and configuration notes","description":"Named integration work and any agreed handoff notes.","claimType":"source_fact_summary","evidenceIds":["B-ONET-WD-TASKS"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"wd-risk-measurement","name":"Unspecified performance baseline or test environment","description":"The parties may assess performance against different devices, network conditions, data, or measurement tools.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"evidenceRationale":"Testing is an O*NET activity; baseline criteria are a product recommendation."},
+        {"id":"wd-risk-vendor-outage","name":"External API or vendor changes","description":"An external provider may change, rate-limit, or discontinue a service outside the developer's control.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS"],"evidenceRationale":"O*NET supports integration work; this scenario is an editorial inference."}
+      ],
+      "contractTopics": [
+        {"id":"wd-topic-performance-measure","name":"Baseline, test conditions, and target","prompt":"Choose the starting baseline, environment, measurement method, target if any, and known exclusions.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"wd-topic-vendor-dependencies","name":"External-service dependencies","prompt":"Name required third-party accounts, fees, access, provider limits, and what happens if a provider changes service.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-WD-TASKS"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    }
+  ],
+  "searchDemand": {
+    "clusterId": "demand.web-developer-agreement-template",
+    "clusterName": "Web developer agreement/template intent",
+    "evidenceStatus": "initial_screenshot_evidence_unavailable",
+    "terms": [
+      {"term":"web developer contract template","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]},
+      {"term":"freelance web developer agreement","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]},
+      {"term":"website development contract template","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]}
+    ],
+    "evidenceRecords": [
+      {"id":"SE-WD-AUTOCOMPLETE-PENDING","provider":"google_autocomplete_screenshot","status":"referenced_by_user_asset_not_present_in_workspace_or_page_snapshot","assetPath":null,"capturedAt":null,"query":null,"visibleTerms":[],"metrics":null,"note":"Await original screenshot to transcribe visible suggestions; none inferred."},
+      {"id":"SE-WD-PASF-PENDING","provider":"google_people_also_search_for_screenshot","status":"referenced_by_user_asset_not_present_in_workspace_or_page_snapshot","assetPath":null,"capturedAt":null,"query":null,"visibleTerms":[],"metrics":null,"note":"Await screenshot; do not interpret PASF as search volume."}
+    ],
+    "pageMapping": {"role":"primary_candidate","pagePackageId":"occupation.web-developer.us-en.v1","status":"needs_search_evidence_review"}
+  },
+  "page": {
+    "pathProposal": "/contracts/web-developer-contract-template",
+    "metaTitle": "Web Developer Contract Template | Scope, Testing & Handoff Guide",
+    "metaDescription": "Plan a web development agreement around project scope, deliverables, testing, dependencies, and maintenance. Review a practical checklist and prepare project details.",
+    "h1": "Web Developer Contract Template",
+    "intro": "A web project can include page builds, application code, databases, third-party integrations, testing, launch, and later maintenance. Use this guide to define which work is included, what you will deliver, and how both sides will review it.",
+    "sections": [
+      {"id":"choose-service","heading":"Choose the kind of web development work","serviceIds":["wd-new-build","wd-redesign-migration","wd-maintenance-support","wd-performance-integration"],"contentSource":"services"},
+      {"id":"deliverables","heading":"List the deliverables and how they will be checked","contentSource":"service.deliverables","displayPolicy":"show only selected-service deliverables; label suggestions as examples"},
+      {"id":"commercial-checklist","heading":"Project details to settle before work starts","contentSource":"service.commercialRisks + service.contractTopics","displayPolicy":"present as discussion prompts, not legal requirements"},
+      {"id":"generator-cta","heading":"Prepare details for a contractor agreement","contentSource":"generatorMapping","cta":"Use the existing universal agreement generator; confirm all prefilled terms before generation."}
+    ],
+    "legalContent": {"enabled": false,"reason":"No jurisdiction-specific law data is approved for this sample package."},
+    "faq": [
+      {"q":"What should a web development agreement describe?","a":"Describe the named pages or functions, included development work, client inputs, deliverables, test conditions, review steps, and any support or maintenance period. Treat these as project-planning prompts and adapt them to the actual engagement."},
+      {"q":"Should website maintenance be included automatically?","a":"The parties should state whether updates, backups, monitoring, support, and fixes are included, for what period, and what is outside the agreed scope."},
+      {"q":"Does this page determine who owns the code?","a":"No. Ownership and licensing choices depend on the agreement and applicable law. This sample page does not state or generate a legal ownership rule."}
+    ],
+    "visibleAttribution": ["O*NET OnLine: Web Developers (15-1254.00), summarized occupational tasks."],
+    "lastReviewedAt": "2026-12-07"
+  },
+  "generatorMapping": {
+    "existingGeneratorRoute": "/contracts/generator",
+    "fields": {
+      "serviceTitle": {"status":"direct","source":"selected service name","example":"Website or web application build","requiresUserConfirmation":true},
+      "serviceDetails": {"status":"composed_prefill_candidate","source":"selected service deliverables + selected discussion prompts","requiresUserConfirmation":true,"mustNotInsert":"legal conclusions, unselected deliverables, unsupported obligations"},
+      "projectAmount": {"status":"no_source","source":"user input only"},
+      "paymentDeadlineDays": {"status":"no_source","source":"user input only; existing default is not a legal recommendation"},
+      "lateFeeTerms": {"status":"no_source","source":"user input only; requires independent legal review"},
+      "killFeeTerms": {"status":"no_source","source":"user input only; no amount inferred"},
+      "governingState": {"status":"user_input_only","source":"user selection; do not populate from this occupational package","note":"The current component redirects CA selection to an existing California-specific route; this sample mapping does not change that behavior."},
+      "clientName": {"status":"user_input_only"},
+      "clientAddress": {"status":"user_input_only"},
+      "freelancerName": {"status":"user_input_only"},
+      "freelancerAddress": {"status":"user_input_only"}
+    },
+    "excludedInputs": ["search evidence", "legal rule candidates", "O*NET task text as contract clauses", "AI/editorial business advice without user confirmation"],
+    "integrationStatus": "mapping_only_no_generator_changes"
+  }
+}

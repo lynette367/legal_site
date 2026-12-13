@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 
 const US_STATES = [
@@ -75,7 +76,10 @@ interface FormData {
 
 const UniversalContractGeneratorClient: React.FC = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { data: session } = useSession();
+  const [pseoContext, setPseoContext] = useState('');
+  const queryString = searchParams.toString();
 
   const [formData, setFormData] = useState<FormData>({
     governingState: '',
@@ -99,10 +103,30 @@ const UniversalContractGeneratorClient: React.FC = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [version, setVersion] = useState<'free' | 'premium'>('free');
 
+  useEffect(() => {
+    const params = new URLSearchParams(queryString);
+    const professionSlug = params.get('pseoProfession') ?? '';
+    const professionLabels: Record<string, string> = {
+      photographer: 'Photographer',
+      'web-developer': 'Web Developer',
+    };
+    const profession = professionLabels[professionSlug];
+    const serviceTitle = (params.get('serviceTitle') ?? '').slice(0, 160);
+    const serviceDetails = (params.get('serviceDetails') ?? '').slice(0, 4_000);
+    if (!profession || (!serviceTitle && !serviceDetails)) return;
+
+    setPseoContext(profession);
+    setFormData((previous) => ({
+      ...previous,
+      serviceTitle: serviceTitle ? `${profession} — ${serviceTitle}` : `${profession} project`,
+      serviceDetails,
+    }));
+  }, [queryString]);
+
   const handleStateChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedState = e.target.value;
     setFormData(prev => ({ ...prev, governingState: selectedState }));
-    if (selectedState === 'CA') {
+    if (selectedState === 'CA' && !pseoContext) {
       router.push('/contracts/california-independent-contractor-agreement-template#generator-form');
     }
   };
@@ -194,7 +218,7 @@ Date: _______________
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contractType: `Universal Independent Contractor Agreement (${stateName})`,
-            requirements: `Governing State: ${stateName} (${formData.governingState})
+            requirements: `${pseoContext ? `Profession: ${pseoContext}\n` : ''}Governing State: ${stateName} (${formData.governingState})
 Project Amount: $${formData.projectAmount}
 Service Title: ${formData.serviceTitle}
 Service Details: ${formData.serviceDetails}
@@ -262,6 +286,7 @@ Do NOT include statutory California SB 988 references, double damages multiplier
     setIsGenerated(false);
     setError(null);
     setGeneratedContent(null);
+    setPseoContext('');
     setShowUpgradeModal(false);
     setShowLoginModal(false);
     setVersion('free');
@@ -269,6 +294,11 @@ Do NOT include statutory California SB 988 references, double damages multiplier
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-8" id="generator-form">
+      {pseoContext && (
+        <div className="mb-6 rounded-lg border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950" role="status">
+          <strong>{pseoContext} project prefill loaded.</strong> These are editable project-scope notes you chose on the draft page. Confirm or change them before generating; no jurisdiction-specific legal rules or default legal clause text were prefilled.
+        </div>
+      )}
       {showLoginModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 animate-fadeIn">
           <div className="bg-white rounded-lg p-8 max-w-md mx-4 shadow-2xl text-center">

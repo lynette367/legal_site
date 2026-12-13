@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "indielegalterms.pseo-page-data.v1",
+  "packageId": "occupation.photographer.us-en.v1",
+  "recordStatus": "review_candidate",
+  "lastReviewedAt": "2026-12-10",
+  "locale": "en-US",
+  "jurisdiction": null,
+  "publication": {
+    "eligible": false,
+    "reason": "Sample content only; no legal rules are approved, and the user's referenced search screenshots were not available to inspect.",
+    "canonicalPathProposal": "/contracts/photographer-contract-template",
+    "existingUrlChanged": false
+  },
+  "occupation": {
+    "id": "photographer",
+    "slug": "photographer",
+    "name": "Photographer",
+    "onetSocCode": "27-4021.00",
+    "taxonomy": "O*NET-SOC",
+    "description": {
+      "text": "Photographers plan assignments with clients, photograph people or other subjects, select and edit images, and may license photographs through stock agencies.",
+      "claimType": "source_fact_summary",
+      "evidenceIds": ["B-ONET-PH-TASKS"],
+      "displayAttribution": "Occupational facts summarized from O*NET OnLine, Photographers (27-4021.00)."
+    }
+  },
+  "sources": {
+    "B-ONET-PH-TASKS": {
+      "sourceType": "occupation_primary",
+      "publisher": "National Center for O*NET Development / U.S. Department of Labor ETA",
+      "title": "O*NET OnLine: Photographers",
+      "url": "https://www.onetonline.org/link/details/27-4021.00",
+      "version": "O*NET OnLine page labeled Updated 2026; database 31.0 research baseline",
+      "locator": "Occupation overview; Occupation-Specific Information > Tasks",
+      "facts": [
+        "Photograph people, merchandise, landscapes, or other subjects; editing software may be used to create finished images.",
+        "Determine project goals, locations, and equipment needs by studying assignments and consulting clients or advertising staff.",
+        "Create composition and lighting; transfer, edit, enhance, retouch, resize, and select photographs.",
+        "Test and maintain photographic equipment.",
+        "A supplemental task lists licensing photographs through stock agencies."
+      ],
+      "license": "O*NET Database CC BY 4.0 except identified third-party exceptions; attribute O*NET and USDOL/ETA, link license, identify edits. Verify page-level exceptions before republishing.",
+      "evidenceStatus": "review_candidate"
+    },
+    "B-ONET-PH-ACT": {
+      "sourceType": "occupation_primary",
+      "publisher": "National Center for O*NET Development / U.S. Department of Labor ETA",
+      "title": "O*NET Photographers Detailed Work Activities",
+      "url": "https://www.onetonline.org/search/dwa/choose/27-4021.00",
+      "version": "O*NET OnLine 2026 research baseline",
+      "locator": "Detailed Work Activities",
+      "facts": [
+        "Determine project technical requirements and confer with clients to determine needs.",
+        "Coordinate production personnel and maintain records or files.",
+        "Obtain copyrights or other legal permissions as a listed work activity.",
+        "Prepare, convert, and send image materials."
+      ],
+      "license": "O*NET attribution and third-party exception review required.",
+      "evidenceStatus": "review_candidate"
+    },
+    "B-ASMP-LICENSING": {
+      "sourceType": "industry_education_secondary",
+      "publisher": "American Society of Media Photographers",
+      "title": "Legal Jump-start: Licensing Agreements",
+      "url": "https://www.asmp.org/wp-content/uploads/ASMP_Legal-Jump-start_2020-03.pdf",
+      "version": "2020 PDF, Licensing Agreements section, pp. 16-19",
+      "locator": "Licensing dimensions and related discussion topics",
+      "facts": [
+        "The public educational guide identifies parties, licensed works, uses, territory, media/platforms, duration, exclusivity, assignment/sublicensing, modification, rights reservation, and third-party infringement response as licensing topics."
+      ],
+      "license": "Use only abstract topic fields and cite/link. Do not scrape, store, reproduce, or paraphrase the association's contract templates or member-only documents.",
+      "evidenceStatus": "editorial_topic_reference"
+    },
+    "B-USCO-PHOTO": {
+      "sourceType": "government_legal_education",
+      "publisher": "U.S. Copyright Office",
+      "title": "Circular 42: Copyright Registration of Photographs",
+      "url": "https://www.copyright.gov/circs/circ42.pdf",
+      "version": "Official circular; verify current version at legal review",
+      "locator": "Photographic authorship and work-made-for-hire discussion",
+      "facts": ["The circular discusses the general authorship and initial ownership rule for photographs and the limited work-made-for-hire exception."],
+      "license": "Government explanatory publication; cite/link, avoid lengthy excerpts, legal review required.",
+      "evidenceStatus": "legal_review_required"
+    },
+    "L-USCODE-201": {
+      "sourceType": "official_law_candidate",
+      "publisher": "U.S. House Office of the Law Revision Counsel",
+      "title": "17 U.S.C. § 201",
+      "url": "https://uscode.house.gov/us/usc/119-134/t17/s201/",
+      "version": "Current official text must be checked at publication time",
+      "locator": "Subsections (a), (b), (d)",
+      "facts": ["Copyright initial ownership, work-made-for-hire, and transfer provisions."],
+      "license": "Isolated legal evidence only; not approved for public display or generator use.",
+      "evidenceStatus": "legal_review_required"
+    },
+    "L-USCODE-204": {
+      "sourceType": "official_law_candidate",
+      "publisher": "U.S. House Office of the Law Revision Counsel",
+      "title": "17 U.S.C. § 204",
+      "url": "https://uscode.house.gov/us/usc/t17/chapter2.html",
+      "version": "Current official text must be checked at publication time",
+      "locator": "Section 204(a)",
+      "facts": ["A transfer of copyright ownership generally requires a signed writing by the owner or authorized agent."],
+      "license": "Isolated legal evidence only; not approved for public display or generator use.",
+      "evidenceStatus": "legal_review_required"
+    }
+  },
+  "services": [
+    {
+      "id": "ph-commercial-product",
+      "slug": "commercial-product-photography",
+      "name": "Commercial product photography",
+      "summary": "Plan and photograph products or merchandise, then select and edit the agreed images.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-PH-TASKS", "B-ONET-PH-ACT"],
+      "deliverables": [
+        {"id":"ph-product-shot-plan","name":"Product shoot plan","description":"Suggested record of subjects, goals, location, equipment, and setup assumptions.","claimType":"source_fact_summary_plus_editorial_format","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-selected-product-images","name":"Selected product images","description":"Number, angles, backgrounds, and file specifications are set by the parties; not assumed by this package.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-retouched-files","name":"Retouched image files","description":"Retouching and export specifications to be confirmed for the project.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"ph-risk-sample-props","name":"Sample, prop, or setup readiness","description":"Late, incomplete, or changed products and props can affect the agreed shoot plan and usable image set.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"evidenceRationale":"O*NET supports assignment goals, locations, equipment, and setup; effects of late samples are an editorial scenario, not measured prevalence."},
+        {"id":"ph-risk-image-spec","name":"Unclear image count and editing scope","description":"The parties may expect different quantities, angles, background treatments, or retouching levels.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"evidenceRationale":"Selection and editing are listed tasks; the disagreement scenario and checklist are editorial suggestions."}
+      ],
+      "contractTopics": [
+        {"id":"ph-topic-shot-brief","name":"Shot brief, product list, and setup","prompt":"Identify products, intended shots, locations, supplied props, equipment assumptions, and shoot time.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"ph-topic-selection-retouch","name":"Image selection and retouching","prompt":"Set the number of selected images, included retouching, revision rounds, and any separately priced work.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"ph-topic-file-spec","name":"File formats and delivery","prompt":"Confirm file size, format, color profile, delivery method, and whether unselected or RAW files are included.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    },
+    {
+      "id": "ph-portrait-team",
+      "slug": "portrait-team-photography",
+      "name": "Portrait or team photography",
+      "summary": "Photograph individuals or groups in a studio or on location and provide the agreed selected and edited images.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-PH-TASKS", "B-ONET-PH-ACT"],
+      "deliverables": [
+        {"id":"ph-portrait-session","name":"Portrait session","description":"Session date, length, location, and group size are user-confirmed project details.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-portrait-selection","name":"Selection gallery","description":"A selection workflow or gallery may be agreed; the package does not presume a specific platform or count.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-final-portraits","name":"Final edited portraits","description":"Final image count and retouching level are confirmed by the parties.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"ph-risk-subject-coordination","name":"Subject scheduling and attendance","description":"Changes in participant count, availability, or readiness can affect the planned session.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"evidenceRationale":"O*NET identifies photographing groups and client coordination; attendance contingencies are editorial suggestions."},
+        {"id":"ph-risk-image-use-purpose","name":"Unclear intended image use","description":"Internal, portfolio, or public-facing uses can carry different client expectations; confirm the intended use with the client instead of assuming it from file delivery.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-ACT","B-ASMP-LICENSING"],"evidenceRationale":"O*NET lists obtaining permissions and ASMP identifies usage as a licensing topic; no legal conclusion about a particular release is made."}
+      ],
+      "contractTopics": [
+        {"id":"ph-topic-session-scope","name":"Session scope and participants","prompt":"List date, location, duration, participants, client coordinator, and rescheduling assumptions.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"ph-topic-permissions-review","name":"Permission review for intended use","prompt":"Describe the planned use and identify whether the client or photographer will obtain any subject or location permissions; seek jurisdiction-specific review where needed.","claimType":"editorial_review_prompt","evidenceIds":["B-ONET-PH-ACT","B-ASMP-LICENSING"],"generatorMapping":{"target":"serviceDetails","mode":"user_note_only_not_legal_clause"}}
+      ]
+    },
+    {
+      "id": "ph-event",
+      "slug": "event-photography",
+      "name": "Event photography",
+      "summary": "Photograph an event during agreed coverage hours and select and deliver the agreed image set.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-PH-TASKS", "B-ONET-PH-ACT"],
+      "deliverables": [
+        {"id":"ph-event-coverage","name":"Event coverage","description":"Agreed shooting location, hours, access, and key requested moments; capture expectations are confirmed by the parties.","claimType":"editorial_business_suggestion_based_on_source_facts","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-event-gallery","name":"Selected event gallery","description":"Selected images delivered in user-confirmed format and timeframe.","claimType":"source_fact_summary_plus_editorial_format","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"ph-risk-event-overrun","name":"Event schedule changes or overtime","description":"A changed run-of-show or extended event can affect coverage and delivery expectations.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"evidenceRationale":"O*NET supports assignment/location planning and coordination; event overruns are an editorial scenario."},
+        {"id":"ph-risk-access","name":"Location access and shooting constraints","description":"Site rules, access, or client coordination may constrain locations and images.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"evidenceRationale":"O*NET identifies location/equipment planning; restrictions are not an O*NET legal finding."}
+      ],
+      "contractTopics": [
+        {"id":"ph-topic-coverage-hours","name":"Coverage hours and overtime","prompt":"Define start/end times, break assumptions, extension approval, and any additional fee agreed by the parties.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"ph-topic-event-access","name":"Location access and coordinator","prompt":"Identify who confirms site access, location rules, schedule updates, and the day-of contact.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    },
+    {
+      "id": "ph-location-editorial",
+      "slug": "location-editorial-brand-photography",
+      "name": "Location, editorial, or brand photography",
+      "summary": "Plan a location-based assignment, select equipment and subjects, and produce the agreed edited images.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-PH-TASKS", "B-ONET-PH-ACT"],
+      "deliverables": [
+        {"id":"ph-location-plan","name":"Location and equipment plan","description":"A project-specific plan for locations, subjects, equipment, and setup.","claimType":"source_fact_summary","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-location-images","name":"Selected and edited location images","description":"Agreed selection count, edit scope, and file delivery details.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"ph-risk-location-contingency","name":"Location, weather, and access contingencies","description":"External conditions or permission/access changes can disrupt the planned shoot.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"evidenceRationale":"O*NET explicitly supports location/equipment planning and obtaining permissions; weather contingencies are editorial."},
+        {"id":"ph-risk-production-coordination","name":"Crew, client, and subject coordination","description":"Multiple people or production dependencies may need a named coordinator and confirmed schedule.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-ACT"],"evidenceRationale":"O*NET lists coordinating production personnel and client discussions; contract prompt is an editorial design choice."}
+      ],
+      "contractTopics": [
+        {"id":"ph-topic-location-contingency","name":"Location, access, and rescheduling","prompt":"Name the location, permit/access owner, weather or access contingency, and how rescheduling decisions are made.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"ph-topic-production-coordination","name":"Production roles and client inputs","prompt":"Identify client contact, subjects, crew, supplied materials, and who approves changes on the shoot day.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    },
+    {
+      "id": "ph-image-licensing",
+      "slug": "photograph-usage-license",
+      "name": "Photo usage and delivery planning",
+      "summary": "List the images to deliver and describe how the client plans to use them, so both sides share the same expectations before work begins.",
+      "claimType": "industry_topic_reference_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-PH-TASKS", "B-ASMP-LICENSING"],
+      "deliverables": [
+        {"id":"ph-image-list","name":"Image use list","description":"Identify which delivered images the client plans to use, and how.","claimType":"editorial_business_suggestion","evidenceIds":["B-ASMP-LICENSING"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-usage-specification","name":"Usage specification","description":"Record the intended use, media or platforms, audience, and duration the parties discussed.","claimType":"industry_topic_reference_structured_fields","evidenceIds":["B-ASMP-LICENSING"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"ph-risk-usage-creep","name":"Use beyond the discussed scope","description":"The client may expect uses, media, territories, duration, or third-party sharing beyond the stated project assumptions.","claimType":"editorial_business_suggestion","evidenceIds":["B-ASMP-LICENSING"],"evidenceRationale":"ASMP identifies these as licensing dimensions; disagreement risk is an editorial application, not a frequency claim."},
+        {"id":"ph-risk-ownership-license-confusion","name":"Confusing delivery, permission, and ownership","description":"Delivering image files does not by itself explain the intended license or ownership arrangement; the parties should specify their choice after legal review.","claimType":"editorial_review_prompt","evidenceIds":["B-ASMP-LICENSING","B-USCO-PHOTO","L-USCODE-201","L-USCODE-204"],"evidenceRationale":"ASMP provides topic categories and official copyright materials inform the issue; legal conclusion remains disabled pending counsel review."}
+      ],
+      "contractTopics": [
+        {"id":"ph-topic-usage-dimensions","name":"Images, intended uses, media, and duration","prompt":"List the covered images and have the parties specify intended use, media or platforms, and duration.","claimType":"industry_topic_reference_structured_fields","evidenceIds":["B-ASMP-LICENSING"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_business_terms_only"}},
+        {"id":"ph-topic-exclusivity-sublicense","name":"Exclusivity, transfer, and sublicensing choices","prompt":"Record whether any exclusivity, assignment, or sublicensing is intended, then obtain legal review of the actual clause.","claimType":"industry_topic_reference_plus_legal_review_prompt","evidenceIds":["B-ASMP-LICENSING","L-USCODE-201","L-USCODE-204"],"generatorMapping":{"target":"serviceDetails","mode":"user_note_only_not_legal_clause"}},
+        {"id":"ph-topic-modification-enforcement","name":"Modification and infringement response","prompt":"Identify any agreed editing restrictions and who will coordinate if third-party misuse is reported; obtain legal review for final terms.","claimType":"industry_topic_reference_plus_legal_review_prompt","evidenceIds":["B-ASMP-LICENSING"],"generatorMapping":{"target":"serviceDetails","mode":"user_note_only_not_legal_clause"}}
+      ]
+    },
+    {
+      "id": "ph-postproduction-archive",
+      "slug": "photo-selection-editing-delivery",
+      "name": "Photo selection, editing, and file delivery",
+      "summary": "Transfer, select, edit, enhance, and deliver the agreed images in the agreed formats.",
+      "claimType": "source_fact_plus_editorial_grouping",
+      "evidenceIds": ["B-ONET-PH-TASKS", "B-ONET-PH-ACT"],
+      "deliverables": [
+        {"id":"ph-selection-set","name":"Selected image set","description":"Selection count and selection process are confirmed for the assignment.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-edited-files","name":"Edited/exported files","description":"Agreed edits, output specifications, and transfer method.","claimType":"source_fact_summary_plus_user_defined_scope","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"contractInputs":["serviceDetails"]},
+        {"id":"ph-file-retention-choice","name":"File retention choice","description":"Suggested project decision covering any archive period and later retrieval; not assumed included.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-ACT"],"contractInputs":["serviceDetails"]}
+      ],
+      "commercialRisks": [
+        {"id":"ph-risk-editing-rounds","name":"Undefined retouching and revision rounds","description":"The parties may disagree about what counts as an included edit or revision.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"evidenceRationale":"O*NET lists editing, retouching, and selection; limits and rounds are editorial suggestions."},
+        {"id":"ph-risk-source-files","name":"Unclear RAW, unselected file, and archive expectations","description":"The client may assume source or unselected files and long-term storage are included without agreement.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"evidenceRationale":"O*NET supports transfer, editing, selection, and records; RAW-file and retention scope is an editorial prompt."}
+      ],
+      "contractTopics": [
+        {"id":"ph-topic-editing-rounds","name":"Editing scope and revision rounds","prompt":"Describe included retouching, color work, revisions, and separately priced changes.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}},
+        {"id":"ph-topic-source-files-retention","name":"Source files and archive period","prompt":"State whether RAW/unselected files are included, how files are delivered, and whether any storage period is agreed.","claimType":"editorial_business_suggestion","evidenceIds":["B-ONET-PH-TASKS","B-ONET-PH-ACT"],"generatorMapping":{"target":"serviceDetails","mode":"append_as_user_confirmed_project_fields"}}
+      ]
+    }
+  ],
+  "searchDemand": {
+    "clusterId": "demand.photographer-agreement-usage",
+    "clusterName": "Photographer agreement, deliverables, and usage intent",
+    "evidenceStatus": "initial_screenshot_evidence_unavailable",
+    "terms": [
+      {"term":"photographer contract template","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]},
+      {"term":"photography contract for client","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]},
+      {"term":"commercial photography agreement","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]},
+      {"term":"photography usage license agreement","origin":"editorial_seed","observed":false,"searchVolume":null,"evidenceIds":[]}
+    ],
+    "evidenceRecords": [
+      {"id":"SE-PH-AUTOCOMPLETE-PENDING","provider":"google_autocomplete_screenshot","status":"referenced_by_user_asset_not_present_in_workspace_or_page_snapshot","assetPath":null,"capturedAt":null,"query":null,"visibleTerms":[],"metrics":null,"note":"Await original screenshot to transcribe visible suggestions; none inferred."},
+      {"id":"SE-PH-PASF-PENDING","provider":"google_people_also_search_for_screenshot","status":"referenced_by_user_asset_not_present_in_workspace_or_page_snapshot","assetPath":null,"capturedAt":null,"query":null,"visibleTerms":[],"metrics":null,"note":"Await screenshot; PASF is related-query evidence, not search-volume evidence."}
+    ],
+    "pageMapping": {"role":"primary_candidate","pagePackageId":"occupation.photographer.us-en.v1","status":"needs_search_evidence_review"}
+  },
+  "page": {
+    "pathProposal": "/contracts/photographer-contract-template",
+    "metaTitle": "Photographer Contract Template | Shoots, Deliverables & Image Use",
+    "metaDescription": "Plan a photography agreement around the shoot, image selection, editing, delivery, and intended image use. Review project prompts and prepare details for an agreement.",
+    "h1": "Photographer Contract Template",
+    "intro": "A photography assignment can involve planning a shoot, coordinating people and locations, selecting and editing images, and agreeing on how the finished photographs may be used. Use this guide to define the project details before preparing an agreement.",
+    "sections": [
+      {"id":"choose-service","heading":"Choose the photography service","serviceIds":["ph-commercial-product","ph-portrait-team","ph-event","ph-location-editorial","ph-image-licensing","ph-postproduction-archive"],"contentSource":"services"},
+      {"id":"shoot-plan","heading":"Set the shoot details","contentSource":"service.deliverables + service.contractTopics","displayPolicy":"show selected service's date/location/subjects/equipment fields"},
+      {"id":"select-edit-deliver","heading":"Agree on selection, editing, and delivery","contentSource":"service.deliverables + service.commercialRisks","displayPolicy":"show counts, file formats, edits, source files, and timing as user-confirmed prompts"},
+      {"id":"image-use","heading":"Describe intended image use","serviceIds":["ph-image-licensing"],"contentSource":"service.contractTopics","displayPolicy":"business prompts only; no legal rule or prewritten license clause"},
+      {"id":"generator-cta","heading":"Prepare project details for an agreement","contentSource":"generatorMapping","cta":"Use the existing universal agreement generator; confirm all prefilled terms and obtain legal review for rights language."}
+    ],
+    "legalContent": {"enabled": false,"reason":"Copyright law records are isolated review candidates and are not approved for this page or contract generator."},
+    "faq": [
+      {"q":"What should a photography agreement describe?","a":"Describe the assignment, subjects, date and location, coverage or session time, image selection, editing, delivery format, and any intended uses the parties want to discuss."},
+      {"q":"Does delivering photographs automatically define how the client may use them?","a":"This page does not make that legal determination. The parties should document their intended use and have any ownership or license wording reviewed for the applicable facts and law."},
+      {"q":"Should RAW or unselected photographs be included?","a":"That is a project choice. State whether source files and unselected images are included, how final files are delivered, and whether any storage period is agreed."},
+      {"q":"Does every photo session require a model or property release?","a":"This page does not make that blanket legal claim. Permission requirements can depend on the subject, intended use, location, and applicable law; review the specific situation."}
+    ],
+    "visibleAttribution": ["O*NET OnLine: Photographers (27-4021.00), summarized occupational tasks."],
+    "lastReviewedAt": "2026-12-10"
+  },
+  "generatorMapping": {
+    "existingGeneratorRoute": "/contracts/generator",
+    "fields": {
+      "serviceTitle": {"status":"direct","source":"selected service name","example":"Commercial product photography","requiresUserConfirmation":true},
+      "serviceDetails": {"status":"composed_prefill_candidate","source":"selected deliverables + user-confirmed shoot/selection/delivery/business terms","requiresUserConfirmation":true,"mustNotInsert":"copyright conclusions, ownership transfer language, legal license clauses, release requirements, unselected deliverables"},
+      "projectAmount": {"status":"no_source","source":"user input only"},
+      "paymentDeadlineDays": {"status":"no_source","source":"user input only; existing default is not a legal recommendation"},
+      "lateFeeTerms": {"status":"no_source","source":"user input only; requires independent legal review"},
+      "killFeeTerms": {"status":"no_source","source":"user input only; no amount inferred"},
+      "governingState": {"status":"user_input_only","source":"user selection; do not populate from this occupational package","note":"The current component redirects CA selection to an existing California-specific route; this sample mapping does not change that behavior."},
+      "clientName": {"status":"user_input_only"},
+      "clientAddress": {"status":"user_input_only"},
+      "freelancerName": {"status":"user_input_only"},
+      "freelancerAddress": {"status":"user_input_only"}
+    },
+    "excludedInputs": ["search evidence", "legal rule candidates", "association template wording", "AI/editorial advice without user confirmation"],
+    "integrationStatus": "mapping_only_no_generator_changes"
+  }
+}

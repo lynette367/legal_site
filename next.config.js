@@ -7,6 +7,13 @@ const nextConfig = {
   async redirects() {
     return [
 
+      // Legal URLs referenced by the sign-in flow.
+      {
+        source: '/privacy',
+        destination: '/privacy-policy',
+        permanent: true,
+      },
+
       // ==========================================
       // 1. 旧路径 ➔ 新路径的精准映射 (改名后的重定向)
       // ==========================================

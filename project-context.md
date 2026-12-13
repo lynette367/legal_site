@@ -17,7 +17,7 @@ This repository implements an AI-assisted legal SaaS aimed at helping California
 indielegalterms.com/ (repo root)
 ├── app/                            # Next.js App Router routes & pages
 │   ├── api/                        # Server API endpoints
-│   │   ├── ai/                     # AI endpoints (contract/, demand-letter/)
+│   │   ├── ai/                     # AI endpoints (contract/, demand-letter/, review/)
 │   │   ├── auth/                   # NextAuth handlers
 │   │   ├── ccpa-paid/              # CCPA paid feature endpoint
 │   │   ├── credits/                # Credits status (me/) & deduction (use/) endpoints
@@ -25,16 +25,18 @@ indielegalterms.com/ (repo root)
 │   │   ├── subscribe/              # Lead magnet email subscriber POST endpoint
 │   │   └── subscription/           # Subscription status check endpoint (check/)
 │   ├── compliance/                 # Compliance / laws landing pages [slug] + index
-│   ├── contracts/                  # Contract engine: index, [slug] (100+ slugs), generator/
+│   ├── contracts/                  # Contract engine: index, [slug] (100+ slugs), generator/, california-independent-contractor-agreement-template/, freelance-copywriter-contract-template/
 │   ├── dashboard/                  # User account center
 │   ├── guides/                     # Guides & SB988 checklists; [slug] + ca-contractor-small-claims/
 │   ├── login/                      # Passwordless email verification page
 │   ├── pricing/                    # Plan & pricing pages
 │   ├── privacy-policy/             # Privacy policy page
 │   ├── tools/                      # Interactive tools:
-│   │   ├── ca-contractor-laws/
+│   │   ├── ca-contractor-laws/     # CA ABC Test / Borello / SB 988 educational screener & legal depth
+│   │   ├── ca-demand-letter-template/
+│   │   ├── ca-late-payment-calculator/
 │   │   ├── demand-letter-generator/
-│   │   ├── freelancer-contract-review/
+│   │   ├── freelancer-contract-review/ # General US AI contract review tool (non-state-limited)
 │   │   ├── irs-20-point-checklist/
 │   │   └── late-payment-calculator/
 │   ├── layout.tsx                  # Root HTML wrapper
@@ -53,7 +55,7 @@ indielegalterms.com/ (repo root)
 │   ├── modules/                    # Feature module components
 │   ├── pricing/                    # Pricing UI components
 │   ├── providers/                  # React context providers
-│   ├── tools/                      # Tool-specific components (LightweightScenarioEngine, StateLawGrid)
+│   ├── tools/                      # Tool components (AiContractReviewTool, CaContractorLawLegalDepth, ComplianceAuditTool, ContractorAuditTool, DemandLetterGenerator, LatePaymentCalculator, LightweightScenarioEngine, MisclassificationCostCalculator, SB988PenaltyCalculator, StateLawGrid)
 │   └── ui/                         # Base UI components
 ├── data/                           # SSG data files
 │   ├── exampleData.ts              # Example / demo data
@@ -63,11 +65,14 @@ indielegalterms.com/ (repo root)
 │   ├── professions.ts              # Profession-specific content & GSC large card weighting (copywriters, graphic-designers, etc.)
 │   ├── seoPages.ts                 # Programmatic SEO page data (main, ~52 KB)
 │   └── stateComplianceData.ts      # State compliance details
-├── lib/                            # Singletons & wrappers
+├── lib/                            # Singletons, wrappers & pure domain logic
+│   ├── __tests__/                  # Node native tests (`node --test`, excluded in tsconfig.json)
+│   │   └── contractorScreening.test.ts
 │   ├── ai/
 │   │   └── deepseek.ts             # DeepSeek client wrapper + PROMPTS constant
 │   ├── paypal/                     # PayPal SDK wrappers
 │   ├── auth.ts                     # NextAuth config
+│   ├── contractorScreening.ts      # Pure CA ABC/Borello/SB 988 preliminary screening logic
 │   └── prisma.ts                   # Prisma client singleton
 ├── models/
 │   └── order.ts                    # Order model / type definitions
@@ -118,8 +123,6 @@ Implementation notes:
 
 ---
 
-## 4. Key Logic & Rules
-
 ### Redirect & Domain Rules
 Two layers of redirects exist:
 1. **`next.config.js`** (permanent 301 — Next.js layer):
@@ -146,6 +149,12 @@ Two layers of redirects exist:
 - AI endpoints:
   - `POST /api/ai/contract` — contract generation
   - `POST /api/ai/demand-letter` — demand letter generation
+  - `GET / POST /api/ai/review` — free AI contract review (1 free review per IP window via salted SHA-256 hash in `FreeReviewUsage`, guarded by `FREE_REVIEW_DAILY_CAP`, falling back to 1 credit for signed-in users; contract text is not stored)
+
+### California Screening & Legal Accuracy Guardrails
+- `lib/contractorScreening.ts` drives `/tools/ca-contractor-laws` (`ContractorAuditTool.tsx`) as a **preliminary educational screening** aid (not a legal classification conclusion).
+- Distinguishes contractor residence from actual place of performance (`workLocation`) and hiring party location (`hiringPartyLocation`), separates AB5 classification (Labor Code §§ 2775–2787, including AB 1514 2026 amendments and § 2785(d)) from SB 988 payment protections (BPC §§ 18100–18107), and avoids asserting city-level ordinance applicability without city-level place of performance.
+- `/tools/freelancer-contract-review` is positioned as a general US AI contract reviewer (not California-only), with high-intent links from `/contracts/generator` and `/contracts/california-independent-contractor-agreement-template`.
 
 ### PayPal Integration
 - Uses `@paypal/checkout-server-sdk` v1.
@@ -172,10 +181,13 @@ Key env vars (canonical reference: `env.example`):
 - `NEXT_PUBLIC_APP_URL` — public app URL (`http://localhost:3000` in dev).
 - `DATABASE_URL` — Postgres connection string. SQLite (`file:./dev.db`) supported for local dev.
 
-Build & developer scripts:
+Build, test & developer scripts:
 - `npm run dev` — start dev server
 - `npm run build` — runs `prisma generate` then `next build`
 - `npm run start` — start production server
+- `npm run lint` — run Next.js ESLint
+- `npx tsc --noEmit` — run TypeScript type-check (`lib/__tests__` excluded in `tsconfig.json`)
+- `node --test lib/__tests__/contractorScreening.test.ts` — run screening unit tests
 - `npm run studio` / `db:push` / `db:generate` / `db:migrate` — Prisma tooling via dotenv-cli with `.env.local`
 
 ---
@@ -185,7 +197,10 @@ Build & developer scripts:
 |------|----------|
 | API & credit flows | `app/api/credits/*`, `lib/prisma.ts` |
 | AI prompts & templates | `lib/ai/deepseek.ts` (`PROMPTS` constant) |
-| Contract / demand letter AI | `app/api/ai/contract/`, `app/api/ai/demand-letter/` |
+| Contract / demand letter / review AI | `app/api/ai/contract/`, `app/api/ai/demand-letter/`, `app/api/ai/review/` |
+| CA ABC / Borello / SB 988 screening | `lib/contractorScreening.ts`, `components/tools/ContractorAuditTool.tsx`, `CaContractorLawLegalDepth.tsx`, `app/tools/ca-contractor-laws/` |
+| AI contract review page | `app/tools/freelancer-contract-review/`, `components/tools/AiContractReviewTool.tsx` |
+| Unit tests | `lib/__tests__/contractorScreening.test.ts` |
 | Programmatic SEO pages | `data/seoPages.ts`, `app/contracts/`, `app/compliance/`, `app/guides/` |
 | State law / compliance data | `data/freelanceLawsByState.ts`, `data/stateComplianceData.ts` |
 | Pricing plans | `data/plans.ts`, `app/pricing/` |

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 // ─────────────────────────────────────────────────────────────────────────
 // /privacy-policy
@@ -264,20 +265,19 @@ const sections: Section[] = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-bg-main px-4 py-16 sm:px-8">
-      <div className="mx-auto max-w-3xl">
-        <header className="mb-10 border-b border-border-lavender pb-8">
-          <p className="mb-2 text-sm font-medium uppercase tracking-wide text-text-lavender">
-            Legal
-          </p>
-          <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">Privacy Policy</h1>
-          <p className="mt-3 text-sm text-text-primary/60">Last updated: {LAST_UPDATED}</p>
-        </header>
+    <div className="px-4 py-16 sm:px-8">
+      <header className="mb-10 border-b border-border-lavender pb-8">
+        <Link href="/" className="mb-4 inline-block text-lg font-bold tracking-tight text-text-lavender">
+          Indie Legal
+        </Link>
+        <h1 className="text-3xl font-bold text-text-primary sm:text-4xl">Privacy Policy</h1>
+        <p className="mt-3 text-sm text-text-primary/60">Last updated: {LAST_UPDATED}</p>
+      </header>
 
-        {/* Table of contents */}
-        <nav className="mb-10 rounded-2xl border border-border-lavender bg-bg-card p-6 shadow-soft">
+      <div className="grid gap-10 md:grid-cols-[14rem_minmax(0,1fr)]">
+        <nav aria-label="Privacy Policy contents" className="md:sticky md:top-28 md:self-start">
           <p className="mb-3 text-sm font-semibold text-text-lavender">On this page</p>
-          <ol className="grid gap-2 text-sm sm:grid-cols-2">
+          <ol className="space-y-2 text-sm">
             {sections.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="text-text-primary/80 hover:text-primary-lavender-dark">
@@ -288,26 +288,23 @@ export default function PrivacyPolicyPage() {
           </ol>
         </nav>
 
-        {/* Sections */}
-        <div className="space-y-10">
-          {sections.map((s) => (
-            <section
-              key={s.id}
-              id={s.id}
-              className="scroll-mt-24 rounded-2xl border border-border-lavender bg-bg-card p-6 shadow-soft sm:p-8"
-            >
-              <h2 className="mb-3 text-xl font-semibold text-text-primary">{s.title}</h2>
-              <div className="space-y-3 text-sm leading-relaxed text-text-primary/85 sm:text-base">
-                {s.body}
-              </div>
-            </section>
-          ))}
-        </div>
+        <div>
+          <div className="space-y-10">
+            {sections.map((s) => (
+              <section key={s.id} id={s.id} className="scroll-mt-24">
+                <h2 className="mb-3 text-xl font-semibold text-text-primary">{s.title}</h2>
+                <div className="space-y-3 text-sm leading-relaxed text-text-primary/85 sm:text-base">
+                  {s.body}
+                </div>
+              </section>
+            ))}
+          </div>
 
-        <p className="mt-10 text-center text-xs text-text-primary/50">
-          This page is provided for informational purposes and does not constitute legal advice.
-        </p>
+          <p className="mt-10 text-xs text-text-primary/50">
+            This page is provided for informational purposes and does not constitute legal advice.
+          </p>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

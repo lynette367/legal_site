@@ -23,9 +23,9 @@ export function SiteHeader() {
   const linkClasses = (item: { href: string; highlight?: boolean }) => {
     const isActive = pathname === item.href;
     if (item.highlight) {
-      return `rounded-full px-4 py-2 text-sm font-bold transition-all bg-primary-lavender text-white hover:bg-primary-lavender-dark shadow-md hover:scale-105`;
+      return `whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold transition-all bg-primary-lavender text-white hover:bg-primary-lavender-dark shadow-md hover:scale-105`;
     }
-    return `rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive
+    return `whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors ${isActive
       ? "bg-primary-lavender/20 text-text-lavender"
       : "text-text-primary hover:bg-primary-lavender/15"
       }`;
@@ -38,17 +38,17 @@ export function SiteHeader() {
           <span className="text-xl font-bold text-text-lavender uppercase tracking-tight">Indie</span>
           <span className="text-[10px] font-bold text-text-lavender/60 uppercase tracking-[0.2em]">CONTRACT & COMPLIANCE AI</span>
         </Link>
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} className={linkClasses(link)}>
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <Link
             href={isLoggedIn ? "/dashboard" : "/login"}
-            className="rounded-full border border-border-lavender bg-white/80 px-4 py-2 text-sm font-medium text-text-primary transition hover:border-primary-lavender hover:bg-white"
+            className="whitespace-nowrap rounded-full border border-border-lavender bg-white/80 px-4 py-2 text-sm font-medium text-text-primary transition hover:border-primary-lavender hover:bg-white"
           >
             {isLoggedIn ? "Dashboard" : "Log in"}
           </Link>
@@ -62,7 +62,7 @@ export function SiteHeader() {
           )}
         </div>
         <button
-          className="rounded-full border border-border-lavender p-2 text-text-primary lg:hidden"
+          className="rounded-full border border-border-lavender p-2 text-text-primary xl:hidden"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle navigation"
         >
@@ -72,7 +72,7 @@ export function SiteHeader() {
         </button>
       </div>
       {isOpen && (
-        <div className="flex flex-col gap-2 border-t border-border-lavender/50 px-6 py-4 lg:hidden">
+        <div className="flex flex-col gap-2 border-t border-border-lavender/50 px-6 py-4 xl:hidden">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className={linkClasses(link)}>
               {link.label}

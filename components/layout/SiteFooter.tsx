@@ -19,13 +19,14 @@ export function SiteFooter() {
           <Link href="/#states" className="hover:text-primary-lavender transition-colors">States</Link>
           <Link href="/guides" className="hover:text-primary-lavender transition-colors">All Guides</Link>
           <Link href="/pricing" className="hover:text-primary-lavender transition-colors">Pricing</Link>
+          <Link href="/terms" className="hover:text-primary-lavender transition-colors">Terms of Service</Link>
           <Link href="/privacy-policy" className="hover:text-primary-lavender transition-colors">Privacy Policy</Link>
         </div>
       </div>
       <div className="border-t border-border-lavender/50 bg-bg-main/80 px-6 py-6 text-center text-xs text-text-primary/70">
         <p>© {new Date().getFullYear()} Indie Legal Assistant</p>
         <p className="mt-3 font-semibold text-text-primary max-w-2xl mx-auto">
-          This site is an AI legal support tool and does not provide legal advice. Use your own judgment and consult a licensed attorney when needed.
+          This site is an AI legal support tool and does not provide legal advice. Content is drawn from the public sources cited on each page and screened by automated AI review, not by a lawyer. Use your own judgment and consult a licensed attorney when needed.
         </p>
       </div>
     </footer>

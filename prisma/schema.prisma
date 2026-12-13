@@ -126,3 +126,253 @@ model contact_submissions {
 
   @@map("contact_submissions")
 }
+
+// pSEO MVP: shared source registry and compact version metadata.
+// Raw source documents stay at the authoritative URL unless storage is licensed/needed.
+model PseoSource {
+  id                String    @id @default(cuid())
+  sourceKey         String    @unique @map("source_key")
+  domain            String // business | legal | search
+  provider          String?
+  propertyId        String?   @map("property_id")
+  engine            String?
+  publisher         String
+  sourceType        String    @map("source_type")
+  canonicalUrl      String    @map("canonical_url")
+  licenseName       String?   @map("license_name")
+  licenseUrl        String?   @map("license_url")
+  termsUrl          String?   @map("terms_url")
+  allowStore        Boolean   @default(false) @map("allow_store")
+  allowRedistribute Boolean   @default(false) @map("allow_redistribute")
+  accessMethod      String    @map("access_method")
+  checkedAt         DateTime? @map("checked_at")
+  status            String    @default("active")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  versions PseoSourceVersion[]
+  runs     PseoIngestRun[]
+
+  @@index([domain, status])
+  @@map("pseo_source")
+}
+
+model PseoSourceVersion {
+  id              String    @id @default(cuid())
+  sourceId        String    @map("source_id")
+  externalVersion String?   @map("external_version")
+  publishedAt     DateTime? @map("published_at")
+  retrievedAt     DateTime  @default(now()) @map("retrieved_at")
+  contentHash     String    @map("content_hash")
+  locatorScheme   String?   @map("locator_scheme")
+  parserVersion   String?   @map("parser_version")
+  status          String    @default("current")
+
+  source           PseoSource            @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  runs             PseoIngestRun[]
+  legalRules       LegalRule[]
+  legalEvidence    LegalEvidence[]
+  pageDependencies PageLegalDependency[]
+
+  @@unique([sourceId, contentHash])
+  @@index([sourceId, retrievedAt])
+  @@map("pseo_source_version")
+}
+
+model PseoIngestRun {
+  id                 String    @id @default(cuid())
+  sourceId           String    @map("source_id")
+  sourceVersionId    String?   @map("source_version_id")
+  runType            String    @map("run_type")
+  requestFingerprint String    @map("request_fingerprint")
+  startedAt          DateTime  @default(now()) @map("started_at")
+  finishedAt         DateTime? @map("finished_at")
+  status             String    @default("started")
+  recordsSeen        Int       @default(0) @map("records_seen")
+  recordsAccepted    Int       @default(0) @map("records_accepted")
+  recordsRejected    Int       @default(0) @map("records_rejected")
+  errorSummary       String?   @map("error_summary") @db.Text
+
+  source        PseoSource         @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  sourceVersion PseoSourceVersion? @relation(fields: [sourceVersionId], references: [id], onDelete: SetNull)
+
+  @@unique([sourceId, requestFingerprint])
+  @@index([status, startedAt])
+  @@map("pseo_ingest_run")
+}
+
+model PseoOccupation {
+  id       String                  @id @default(cuid())
+  slug     String                  @unique
+  name     String
+  socCode  String?                 @map("soc_code")
+  taxonomy String?
+  status   String                  @default("candidate")
+  summary  String?                 @db.Text
+  services PseoService[]
+  rules    PseoRuleApplicability[]
+
+  @@unique([taxonomy, socCode])
+  @@map("pseo_occupation")
+}
+
+model PseoService {
+  id           String  @id @default(cuid())
+  occupationId String  @map("occupation_id")
+  slug         String
+  name         String
+  description  String? @db.Text
+  status       String  @default("candidate")
+
+  occupation PseoOccupation          @relation(fields: [occupationId], references: [id], onDelete: Cascade)
+  rules      PseoRuleApplicability[]
+
+  @@unique([occupationId, slug])
+  @@map("pseo_service")
+}
+
+// Legal Knowledge Base & Review. Candidate rows are never consumable by page/API flows.
+model LegalRule {
+  id              String    @id @default(cuid())
+  ruleKey         String    @map("rule_key")
+  jurisdiction    String
+  citation        String
+  ruleType        String    @map("rule_type")
+  ruleSummary     String    @map("rule_summary") @db.Text
+  effectiveFrom   DateTime? @map("effective_from") @db.Date
+  effectiveTo     DateTime? @map("effective_to") @db.Date
+  recordedAt      DateTime  @default(now()) @map("recorded_at")
+  sourceVersionId String    @map("source_version_id")
+  status          String    @default("candidate") // candidate | extracted | verified | approved | retired
+  reviewDueAt     DateTime? @map("review_due_at")
+  approvedAt      DateTime? @map("approved_at")
+  approvedBy      String?   @map("approved_by")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  sourceVersion PseoSourceVersion       @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict)
+  evidence      LegalEvidence[]
+  applicability PseoRuleApplicability[]
+  dependencies  PageLegalDependency[]
+
+  @@unique([ruleKey, sourceVersionId])
+  @@index([status, jurisdiction, effectiveFrom, effectiveTo])
+  @@map("legal_rules")
+}
+
+model LegalEvidence {
+  id              String    @id @default(cuid())
+  legalRuleId     String    @map("legal_rule_id")
+  sourceVersionId String    @map("source_version_id")
+  locator         String
+  evidenceSummary String    @map("evidence_summary") @db.Text
+  quoteExcerpt    String?   @map("quote_excerpt") @db.Text
+  evidenceRole    String    @map("evidence_role")
+  verifiedAt      DateTime? @map("verified_at")
+  verifiedBy      String?   @map("verified_by")
+
+  rule          LegalRule         @relation(fields: [legalRuleId], references: [id], onDelete: Cascade)
+  sourceVersion PseoSourceVersion @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict)
+
+  @@unique([legalRuleId, sourceVersionId, locator, evidenceRole])
+  @@map("legal_evidence")
+}
+
+model PseoRuleApplicability {
+  id                   String    @id @default(cuid())
+  legalRuleId          String    @map("legal_rule_id")
+  occupationId         String?   @map("occupation_id")
+  serviceId            String?   @map("service_id")
+  conditions           Json      @default("{}")
+  applicabilitySummary String    @map("applicability_summary") @db.Text
+  status               String    @default("candidate")
+  reviewedAt           DateTime? @map("reviewed_at")
+  reviewedBy           String?   @map("reviewed_by")
+
+  rule       LegalRule       @relation(fields: [legalRuleId], references: [id], onDelete: Cascade)
+  occupation PseoOccupation? @relation(fields: [occupationId], references: [id], onDelete: SetNull)
+  service    PseoService?    @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([legalRuleId, status])
+  @@map("pseo_rule_applicability")
+}
+
+// Immutable content snapshot and deterministic legal review gate.
+model PseoContentRelease {
+  id             String    @id @default(cuid())
+  pageKey        String    @map("page_key")
+  slug           String
+  version        Int
+  payloadHash    String    @map("payload_hash")
+  payload        Json
+  status         String    @default("draft") // draft | review_pending | ai_approved | approved (legacy counsel) | published | review_stale | blocked
+  createdAt      DateTime  @default(now()) @map("created_at")
+  approvedAt     DateTime? @map("approved_at")
+  approvedBy     String?   @map("approved_by")
+  publishedAt    DateTime? @map("published_at")
+  lastReviewedAt DateTime? @map("last_reviewed_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  reviews PageLegalReview[]
+
+  @@unique([pageKey, version])
+  @@unique([pageKey, payloadHash])
+  @@index([status, updatedAt])
+  @@map("pseo_content_release")
+}
+
+model PageLegalReview {
+  id                  String    @id @default(cuid())
+  contentReleaseId    String    @map("content_release_id")
+  contentHash         String    @map("content_hash")
+  legalKbRevision     String    @map("legal_kb_revision")
+  reviewEngineVersion String    @map("review_engine_version")
+  status              String    @default("pending") // no_claims | needs_ai_review | ai_approved | blocked | approved (legacy counsel)
+  riskLevel           String    @default("unknown") @map("risk_level")
+  report              Json
+  startedAt           DateTime  @default(now()) @map("started_at")
+  completedAt         DateTime? @map("completed_at")
+  reviewedAt          DateTime? @map("reviewed_at")
+  reviewedBy          String?   @map("reviewed_by")
+
+  contentRelease PseoContentRelease @relation(fields: [contentReleaseId], references: [id], onDelete: Cascade)
+  claims         PageLegalClaim[]
+
+  @@unique([contentReleaseId, contentHash, legalKbRevision, reviewEngineVersion])
+  @@index([status, riskLevel, startedAt])
+  @@map("page_legal_review")
+}
+
+model PageLegalClaim {
+  id        String @id @default(cuid())
+  reviewId  String @map("review_id")
+  claimKey  String @map("claim_key")
+  claimText String @map("claim_text") @db.Text
+  locator   String
+  claimType String @map("claim_type")
+  riskLevel String @map("risk_level")
+  analysis  Json
+  status    String @default("unmatched")
+
+  review       PageLegalReview       @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  dependencies PageLegalDependency[]
+
+  @@unique([reviewId, claimKey])
+  @@map("page_legal_claim")
+}
+
+model PageLegalDependency {
+  pageLegalClaimId    String @map("page_legal_claim_id")
+  legalRuleId         String @map("legal_rule_id")
+  sourceVersionId     String @map("source_version_id")
+  dependencyRole      String @map("dependency_role")
+  applicabilityResult String @map("applicability_result")
+  ruleStatusAtReview  String @map("rule_status_at_review")
+
+  claim         PageLegalClaim    @relation(fields: [pageLegalClaimId], references: [id], onDelete: Cascade)
+  rule          LegalRule         @relation(fields: [legalRuleId], references: [id], onDelete: Restrict)
+  sourceVersion PseoSourceVersion @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict)
+
+  @@id([pageLegalClaimId, legalRuleId, sourceVersionId])
+  @@index([legalRuleId, sourceVersionId])
+  @@map("page_legal_dependency")
+}
