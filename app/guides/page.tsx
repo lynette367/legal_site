@@ -1,6 +1,6 @@
 // app/guides/page.tsx
 import Link from "next/link";
-import { professions } from "@/data/professions"; // 1. 完美自动读取你的职业数据源
+import { professions } from "@/data/professions";
 
 export const metadata = {
   title: "California SB 988 Legal Guides & Verified Contract Templates (2026)",
@@ -11,103 +11,127 @@ export const metadata = {
 };
 
 export default function GuidesPage() {
-  // ⚡ 2. 动态日期：自动锁定 2026 年 5 月，向 Google 和用户释放极高时效性信号
   const currentUpdatedDate = "May 30, 2026";
 
-  // 3. 自动从 data/professions 转换为动态的行业列表
-  const dynamicGuides = professions.map((p) => ({
-    title: `${p.seoTitle || `Free ${p.name} Contract Template & SB 988 Guide`}`,
-    slug: p.slug,
-    url: `/guides/${p.slug}`,
-    description: p.seoDesc || `Download CA SB 988 compliant agreements for ${p.name.toLowerCase()}. Protect your $250+ projects with mandatory payment deadlines.`,
-    isPinned: false,
-    displayUrl: `indielegalterms.com › guides › ${p.slug}`
-  }));
-
-  // 4. 置顶的重磅静态维权指南
-  const staticGuides = [
-    {
-      title: "🚨 California Small Claims Court: The Ultimate SB 988 Sue & Enforcement Guide",
-      slug: "sb988-small-claims-guide",
-      url: "/guides/ca-contractor-small-claims", // 精准命中接下来要建的静态文件夹
-      description: "Did a client ghost your invoice? Learn how to file Form SC-100, trigger statutory 2x double damages penalties, and win your case in California small claims without an attorney.",
-      isPinned: true,
-      displayUrl: "indielegalterms.com › guides › sb988-small-claims-guide"
-    },
-  ];
-
-  // 全量缝合
-  const allGuides = [...staticGuides, ...dynamicGuides];
-
   return (
-    <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-screen bg-white">
 
-        {/* 聚合页头部 */}
-        <div className="border-b border-gray-100 pb-8 mb-10">
-          <h1 className="text-3xl font-black text-gray-900 tracking-tight">
-            California SB 988 Legal Guides & Templates
+      {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
+      <section className="border-b border-gray-100 bg-bg-main">
+        <div className="max-w-5xl mx-auto px-6 py-16 md:py-20">
+          <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
+            <Link href="/" className="hover:text-primary-lavender transition-colors">Home</Link>
+            <span>›</span>
+            <span className="text-gray-500">Guides</span>
+          </nav>
+          <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-primary-lavender mb-4">
+            California SB 988 · Updated {currentUpdatedDate}
+          </span>
+          <h1 className="text-4xl md:text-5xl font-black text-text-primary leading-tight tracking-tight mb-5">
+            Legal Guides by Profession
           </h1>
-          <p className="mt-2 text-sm text-gray-500">
-            100% Compliant with the Freelance Worker Protection Act. Fully updated for May 2026.
+          <p className="text-lg text-gray-600 leading-relaxed max-w-2xl">
+            Industry-specific compliance guides under California&apos;s Freelance Worker
+            Protection Act — written-contract rules, 30-day payment deadlines, and
+            double-damages enforcement for $250+ projects.
           </p>
         </div>
+      </section>
 
-        {/* 🔍 谷歌检索结果风格列表区 */}
-        <div className="space-y-10">
-          {allGuides.map((guide) => (
-            <div key={guide.slug} className="group">
+      {/* ══ FEATURED ENFORCEMENT GUIDE ═════════════════════════════════════════ */}
+      <section className="border-b border-gray-100">
+        <div className="max-w-5xl mx-auto px-6 py-12">
+          <Link href="/guides/ca-contractor-small-claims" className="group block border-l-4 border-red-500 pl-6 py-1">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-red-600 mb-2">
+              Featured · Enforcement
+            </span>
+            <h2 className="text-xl md:text-2xl font-black text-text-primary group-hover:text-primary-lavender transition-colors leading-snug mb-2">
+              California Small Claims Court: The SB 988 Sue &amp; Enforcement Guide
+            </h2>
+            <p className="text-sm text-gray-500 leading-relaxed max-w-2xl">
+              Did a client ghost your invoice? Learn how to file Form SC-100, trigger statutory
+              2x double damages penalties, and win your case in California small claims without an attorney.
+            </p>
+            <span className="mt-3 inline-block text-xs font-bold text-primary-lavender">Read the enforcement guide →</span>
+          </Link>
+        </div>
+      </section>
 
-              {/* A. Google 风格面包屑/绿色Url */}
-              <div className="flex items-center text-xs text-gray-600 mb-1 tracking-wide truncate">
-                <span className="font-medium">{guide.displayUrl}</span>
-              </div>
-
-              {/* B. Google 风格蓝色大标题 */}
-              <Link href={guide.url} className="block group-hover:underline">
-                <h2 className={`text-xl font-medium leading-tight ${guide.isPinned
-                  ? "text-red-700 font-bold" // 置顶的维权指南给一点视觉强调
-                  : "text-purple-800" // 用主题紫替换标准的 Google 搜索蓝
-                  }`}>
-                  {guide.title}
-                </h2>
+      {/* ══ PROFESSION GUIDE LIST ══════════════════════════════════════════════ */}
+      <section className="border-b border-gray-100">
+        <div className="max-w-5xl mx-auto px-6 py-14">
+          <div className="border-l-4 border-primary-lavender pl-4 mb-8">
+            <h2 className="text-xl font-black text-text-primary">SB 988 Guides by Profession</h2>
+            <p className="text-sm text-gray-500 mt-1 leading-relaxed">
+              California contract rules, payment rights, and a copy-paste statutory clause set for your field.
+            </p>
+          </div>
+          <div className="divide-y divide-gray-100 border-y border-gray-100">
+            {professions.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/guides/${p.slug}`}
+                className="group flex items-start gap-4 py-5 transition-colors hover:bg-bg-main/60 sm:items-center sm:gap-6"
+              >
+                <span aria-hidden="true" className="mt-0.5 text-xl sm:mt-0">{p.icon}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-base font-bold text-text-primary group-hover:text-primary-lavender transition-colors">
+                    {p.name}
+                  </span>
+                  <span className="mt-1 block text-sm text-gray-500 leading-relaxed">
+                    {p.shortDesc} California SB 988 rules, the $250 written-contract threshold, and 2x late-payment damages.
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs font-bold text-primary-lavender">Read the guide →</span>
               </Link>
-
-              {/* C. Google 风格描述文本 + 灰色日期前缀（YMYL 杀手锏） */}
-              <p className="mt-1 text-sm text-gray-600 leading-relaxed font-sans">
-                <span className="text-gray-400 text-xs mr-2">{currentUpdatedDate} —</span>
-                {guide.description}
-              </p>
-
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* 底部聚合跳转区 */}
-        <div className="mt-16 p-6 rounded-xl bg-gray-50 border border-gray-200 text-center">
-          <h3 className="text-base font-bold text-gray-900 mb-2">
-            Need Direct Automation Compliance?
-          </h3>
-          <p className="text-xs text-gray-500 mb-4">
-            Skip manual drafting. Use our live interactive system to issue letters or sign agreements instantly.
+      {/* ══ GENERAL TEMPLATES CROSS-LINK ═══════════════════════════════════════ */}
+      <section className="border-b border-gray-100">
+        <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+          <p className="text-sm text-gray-600 leading-relaxed flex-1">
+            <span className="font-bold text-text-primary">Outside California?</span>{" "}
+            Our state-agnostic contract templates cover photographer and web developer projects anywhere in the US.
           </p>
-          <div className="flex justify-center gap-3">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 shrink-0">
+            <Link href="/contracts/photographer-contract-template" className="text-sm font-bold text-primary-lavender hover:text-primary-lavender-dark transition-colors">
+              Photographer Template →
+            </Link>
+            <Link href="/contracts/web-developer-contract-template" className="text-sm font-bold text-primary-lavender hover:text-primary-lavender-dark transition-colors">
+              Web Developer Template →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ BOTTOM CTA ═════════════════════════════════════════════════════════ */}
+      <section className="bg-bg-main">
+        <div className="max-w-5xl mx-auto px-6 py-16 text-center">
+          <h2 className="text-3xl md:text-4xl font-black text-text-primary mb-4">
+            Skip the manual drafting
+          </h2>
+          <p className="text-gray-500 text-base leading-relaxed max-w-md mx-auto mb-8">
+            Use our live interactive system to generate a compliant contract or scan an overdue invoice in under 60 seconds.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center">
             <Link
               href="/contracts/generator"
-              className="bg-gray-950 hover:bg-gray-800 text-white text-xs font-bold px-4 py-2 rounded transition"
+              className="inline-flex items-center gap-2 bg-primary-lavender hover:bg-primary-lavender-dark text-white font-bold px-8 py-4 transition-all hover:-translate-y-0.5"
             >
-              Contract Generator
+              Generate My Contract →
             </Link>
             <Link
               href="/tools/late-payment-calculator"
-              className="border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs font-bold px-4 py-2 rounded transition"
+              className="inline-flex items-center border border-gray-300 hover:border-primary-lavender text-text-primary font-semibold px-8 py-4 transition-colors"
             >
               Late Penalty Scanner
             </Link>
           </div>
         </div>
-
-      </div>
+      </section>
     </div>
   );
 }

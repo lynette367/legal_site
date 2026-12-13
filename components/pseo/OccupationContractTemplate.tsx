@@ -197,26 +197,26 @@ export default function OccupationContractTemplate({ data, isPublished = false }
         </div>
       </section>
 
-      <section className="bg-slate-950 text-white">
-        <div className="mx-auto grid w-[calc(100vw-6rem)] max-w-[300px] gap-8 py-12 sm:w-full sm:max-w-6xl sm:px-8 sm:py-14 md:grid-cols-[1fr_auto] md:items-center">
-          <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-300">Ready when you are</p><h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Turn your project outline into a contract draft</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Review the prefilled details, add the information that is specific to your project, and edit before generating.</p></div>
-          <a href={generatorHref()} className="inline-flex min-h-12 items-center justify-center bg-violet-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-violet-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">Customize My Contract <span aria-hidden="true" className="ml-2">→</span></a>
+      <section className="border-y border-violet-100 bg-violet-50">
+        <div className="mx-auto grid w-[calc(100vw-6rem)] max-w-[300px] gap-6 py-12 sm:w-full sm:max-w-6xl sm:px-8 sm:py-14 md:grid-cols-[1fr_auto] md:items-center">
+          <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-700">Ready when you are</p><h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Turn your project outline into a contract draft</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Review the prefilled details, add the information that is specific to your project, and edit before generating.</p></div>
+          <a href={generatorHref()} className={buttonStyle}>Customize My Contract <span aria-hidden="true" className="ml-2">→</span></a>
         </div>
       </section>
 
-      <section aria-label="Related resources" className="border-b border-slate-100">
+      <section aria-label="Related resources">
         <div className="mx-auto grid w-[calc(100vw-6rem)] max-w-[300px] gap-6 py-8 sm:w-full sm:max-w-6xl sm:grid-cols-2 sm:px-8 sm:py-10">
           <a href="/contracts" className="group border-b border-slate-200 py-3 hover:border-violet-500 sm:border-b-0"><span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Related templates</span><span className="mt-1 block text-sm font-semibold group-hover:text-violet-700">Browse contract templates <span aria-hidden="true">→</span></span></a>
           <a href={guideHref} className="group border-b border-slate-200 py-3 hover:border-violet-500 sm:border-b-0"><span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Guides</span><span className="mt-1 block text-sm font-semibold group-hover:text-violet-700">Read the {data.occupation.name.toLowerCase()} guide <span aria-hidden="true">→</span></span></a>
         </div>
       </section>
 
-      <footer className="bg-slate-950 text-slate-300">
-        <div className="mx-auto w-[calc(100vw-6rem)] max-w-[300px] space-y-3 py-6 text-xs leading-5 sm:w-full sm:max-w-6xl sm:px-8">
+      <section aria-label="Sources and disclaimer" className="border-t border-slate-100 bg-slate-50">
+        <div className="mx-auto w-[calc(100vw-6rem)] max-w-[300px] space-y-3 py-8 text-xs leading-5 text-slate-500 sm:w-full sm:max-w-6xl sm:px-8">
+          <p><span className="mr-2 font-semibold text-slate-700">Sources:</span>{businessSources.map((source, index) => <span key={source.id}>{index > 0 && <span className="mx-2 text-slate-300">·</span>}<a className="underline decoration-slate-300 underline-offset-2 hover:text-violet-700" href={source.url} target="_blank" rel="noreferrer">{source.title}</a></span>)}</p>
           <p>{PUBLIC_FOOTER_DISCLAIMER}</p>
-          <p><span className="mr-2 font-semibold text-white">Sources:</span>{businessSources.map((source, index) => <span key={source.id}>{index > 0 && <span className="mx-2 text-slate-500">·</span>}<a className="underline decoration-slate-500 underline-offset-2 hover:text-white" href={source.url} target="_blank" rel="noreferrer">{source.title}</a></span>)}</p>
         </div>
-      </footer>
+      </section>
     </main>
   );
 }
